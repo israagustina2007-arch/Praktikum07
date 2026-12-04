@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: inline-block; width: 140px; }
+    input { padding: 6px; width: 200px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    #hasil { margin-top: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <div class="form-group">
+    <label for="nama">Nama Mahasiswa:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+  </div>
+
+  <div class="form-group">
+    <label for="nilai">Nilai (0-100):</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+  </div>
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    // Function dengan parameter dan return untuk menentukan status kelulusan
+    function cekKelulusan(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    // Function untuk membaca input, memvalidasi, dan menampilkan hasil ke DOM
+    function prosesPenilaian() {
+      const nama = document.getElementById("nama").value.trim();
+      const inputNilai = document.getElementById("nilai").value.trim();
+      const hasilEl = document.getElementById("hasil");
+
+      // Validasi 1: Nama tidak boleh kosong
+      if (nama === "") {
+        hasilEl.textContent = "Pesan: Nama wajib diisi!";
+        hasilEl.style.color = "red";
+        return;
+      }
+
+      // Validasi 2: Nilai wajib diisi
+      if (inputNilai === "") {
+        hasilEl.textContent = "Pesan: Nilai wajib diisi!";
+        hasilEl.style.color = "red";
+        return;
+      }
+
+      const nilai = Number(inputNilai);
+
+      // Validasi 3: Rentang nilai harus 0 - 100
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        hasilEl.textContent = "Pesan: Nilai harus berada pada rentang 0-100!";
+        hasilEl.style.color = "red";
+        return;
+      }
+
+      // Memanggil function cekKelulusan dan menampilkan output
+      const status = cekKelulusan(nilai);
+      hasilEl.textContent = `${nama} ${nilai} ${status}`;
+      hasilEl.style.color = status === "Lulus" ? "green" : "orange";
+    }
+
+    // Menangani event klik tombol Proses Nilai
+    document.getElementById("btnProses").addEventListener("click", prosesPenilaian);
+  </script>
+</body>
+</html>
